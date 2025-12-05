@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a237e" />
+      <stop offset="100%" stop-color="#0d47a1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg-gradient)" />
+  
+  <!-- World Map Outline (simplified) -->
+  <path d="M200,315 C250,280 300,290 350,300 C400,310 450,290 500,280 C550,270 600,290 650,310 C700,330 750,320 800,300 C850,280 900,290 950,310 C1000,330 1050,320 1100,300" 
+        stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" />
+  
+  <!-- Clock Face -->
+  <circle cx="600" cy="315" r="150" fill="#ffffff" opacity="0.9" filter="url(#shadow)" />
+  
+  <!-- Clock Markings -->
+  <line x1="600" y1="185" x2="600" y2="205" stroke="#333" stroke-width="4" />
+  <line x1="600" y1="425" x2="600" y2="445" stroke="#333" stroke-width="4" />
+  <line x1="470" y1="315" x2="490" y2="315" stroke="#333" stroke-width="4" />
+  <line x1="710" y1="315" x2="730" y2="315" stroke="#333" stroke-width="4" />
+  
+  <!-- Clock Numbers -->
+  <text x="600" y="175" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#333">12</text>
+  <text x="740" y="315" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#333">3</text>
+  <text x="600" y="455" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#333">6</text>
+  <text x="460" y="315" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#333">9</text>
+  
+  <!-- Clock Hands -->
+  <line x1="600" y1="315" x2="600" y2="215" stroke="#333" stroke-width="6" stroke-linecap="round" />
+  <line x1="600" y1="315" x2="680" y2="315" stroke="#333" stroke-width="4" stroke-linecap="round" />
+  <circle cx="600" cy="315" r="10" fill="#e53935" />
+  
+  <!-- Title -->
+  <text x="600" y="120" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="#ffffff" filter="url(#shadow)">World City Times</text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="520" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#ffffff" filter="url(#shadow)">Accurate Global Standard Time</text>
+</svg>

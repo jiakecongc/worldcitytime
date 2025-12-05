@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="同时比较世界各地多个城市的时区和时间。简单易用的时区比较工具。">
+    <meta name="keywords" content="时区比较, 世界时间比较, 多城市时间, 时差, 国际时间, 时区转换器, 时区计算器, 世界时钟比较">
+    <meta name="author" content="世界时间">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="Chinese">
+    <meta name="revisit-after" content="7 days">
+    <meta name="generator" content="世界城市时间网">
+    
+    <!-- Hreflang tags for language alternatives -->
+    <link rel="alternate" hreflang="zh" href="https://www.worldcitytimes.top/zh/compare.html" />
+    <link rel="alternate" hreflang="en" href="https://www.worldcitytimes.top/compare.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.worldcitytimes.top/compare.html" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.worldcitytimes.top/zh/compare.html">
+    <meta property="og:title" content="时区比较 - 世界时间">
+    <meta property="og:description" content="同时比较世界各地多个城市的时区和时间。简单易用的时区比较工具。">
+    <meta property="og:image" content="https://www.worldcitytimes.top/images/world-time-preview.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.worldcitytimes.top/zh/compare.html">
+    
+    <meta property="twitter:title" content="时区比较 - 世界时间">
+    <meta property="twitter:description" content="同时比较世界各地多个城市的时区和时间。简单易用的时区比较工具。">
+    <meta property="twitter:image" content="https://www.worldcitytimes.top/images/world-time-preview.jpg">
+    
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://timor.tech;">
+    
+    <title>时区比较 - 世界时间</title>
+    
+    <!-- 防止script.js中的错误 -->
+    <script>
+        // 创建一个空的htmlDocument对象，防止script.js中的错误
+        window.htmlDocument = {
+            setAttribute: function() { /* 空函数，防止错误 */ }
+        };
+        window.languageSelect = {
+            value: 'zh'
+        };
+    </script>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="../images/logo.svg" alt="世界时间标志" id="nav-logo-img" loading="lazy">
+                    <span id="nav-logo-text">世界时间</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" title="首页">首页</a>
+                    <a href="compare.html" class="active" title="比较不同城市之间的时间">时区比较</a>
+                    <a href="tools.html" title="在线时间工具">时间工具</a>
+                </div>
+                <div class="nav-selectors">
+                    <div class="selector-container">
+                        <label for="language-select" id="language-select-label">语言:</label>
+                        <select id="language-select" name="language">
+                            <option value="en-US">English</option>
+                            <option value="zh-CN" selected>中文</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dark-mode-toggle">
+                    <button id="dark-mode-btn" aria-label="切换暗黑模式">
+                        <img src="../images/moon.svg" alt="暗黑模式" id="dark-mode-icon" loading="lazy">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title">时区比较</h1>
+        <p class="page-description">同时比较世界各地多个城市的时区和时间。</p>
+        
+        <!-- City Selection Area -->
+        <div class="comparison-controls">
+            <div class="city-selector">
+                <select id="add-city-select">
+                    <option value="" disabled selected>选择要添加的城市</option>
+                    <!-- 城市将由JavaScript填充 -->
+                </select>
+                <button id="add-city-btn">添加城市</button>
+            </div>
+            <div class="comparison-options">
+                <button id="reset-btn">重置</button>
+                <div class="format-toggle">
+                    <label for="format-select">时间格式:</label>
+                    <select id="format-select">
+                        <option value="24h">24小时制</option>
+                        <option value="12h">12小时制</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comparison Table -->
+        <div class="comparison-table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>城市</th>
+                        <th>当前时间</th>
+                        <th>日期</th>
+                        <th>GMT偏移</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-table-body">
+                    <!-- 表格行将由JavaScript填充 -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- No Cities Message -->
+        <div id="no-cities-message" class="hidden">
+            <p>未添加城市进行比较。请使用上方选择器添加城市。</p>
+        </div>
+    </div>
+
+    <!-- 页脚部分 -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 id="footer-links-title">实用链接</h4>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="index.html" title="世界时间首页">首页</a></li>
+                            <li><a href="compare.html" title="比较城市之间的时间">时区比较</a></li>
+                            <li><a href="tools.html" title="在线时间工具">时间工具</a></li>
+                            <li><a href="countdown.html" title="倒计时器">倒计时器</a></li>
+                            <li><a href="stopwatch.html" title="在线秒表">秒表</a></li>
+                            <li><a href="timestamp.html" title="时间戳转换器">时间戳转换器</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 id="footer-popular-title">热门时区</h4>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="city.html?city=los_angeles" title="洛杉矶时间 - 太平洋时区">太平洋时间 (PT)</a></li>
+                            <li><a href="city.html?city=new_york" title="纽约时间 - 东部时区">东部时间 (ET)</a></li>
+                            <li><a href="city.html?city=london" title="伦敦时间 - 格林威治标准时间">格林威治标准时间 (GMT)</a></li>
+                            <li><a href="city.html?city=paris" title="巴黎时间 - 中欧时间">中欧时间 (CET)</a></li>
+                            <li><a href="city.html?city=dubai" title="迪拜时间 - 海湾标准时间">海湾标准时间 (GST)</a></li>
+                            <li><a href="city.html?city=sydney" title="悉尼时间 - 澳大利亚东部标准时间">澳大利亚东部时间 (AET)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 id="footer-about-title">关于世界时间</h4>
+                    <p id="footer-about-text">世界时间提供准确的全球时间信息，帮助您了解全球各地的时区。我们的服务包括实时更新、时间转换和比较工具，覆盖所有大洲的主要城市。</p>
+                    <p>可用语言: <a href="../index.html" title="英文版">English</a> | <a href="index.html" title="中文版">中文</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="footer-copyright">&copy; 2025 世界时间. 保留所有权利.</p>
+                <p id="footer-disclaimer">所有时间均显示为当地时区。世界时间网站对时间显示的任何差异不承担责任。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Include JavaScript files -->
+    <script src="../js/script.js"></script>
+    <script src="../js/compare.js"></script>
+    <script src="../js/dark-mode.js"></script>
+    <script src="../js/scroll-to-top.js"></script>
+    <script src="../js/nav-effects.js"></script>
+    <script src="../js/schema.js"></script>
+    <script src="../js/performance.js"></script>
+    
+    <!-- Google Analytics ID for performance.js -->
+    <script>
+        // 设置Google Analytics ID供性能脚本使用
+        window.GA_ID = 'G-59S4W13C9M';
+    </script>
+</body>
+</html>

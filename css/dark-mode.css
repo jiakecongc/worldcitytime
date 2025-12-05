@@ -1,0 +1,89 @@
+/* 深色模式样式 */
+:root {
+    --dark-bg-color: #121212;
+    --dark-text-color: #f0f0f0;
+    --dark-card-bg: #1e1e1e;
+    --dark-border-color: #333;
+    --dark-hover-color: #2c2c2c;
+    --dark-link-color: #90caf9;
+    --dark-button-bg: #2196f3;
+    --dark-button-text: #fff;
+    --dark-button-hover: #1976d2;
+    --dark-input-bg: #2c2c2c;
+    --dark-input-text: #f0f0f0;
+    --dark-table-header-bg: #1e1e1e;
+    --dark-table-row-bg: #121212;
+    --dark-table-row-alt-bg: #1a1a1a;
+    --dark-table-border: #333;
+}
+
+/* 深色模式样式应用 */
+body.dark-mode {
+    background-color: var(--dark-bg-color);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .navbar,
+body.dark-mode .footer {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode .card,
+body.dark-mode .city-card,
+body.dark-mode .continent-container {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode .city-card:hover {
+    background-color: var(--dark-hover-color);
+}
+
+body.dark-mode a {
+    color: var(--dark-link-color);
+}
+
+body.dark-mode button,
+body.dark-mode .btn {
+    background-color: var(--dark-button-bg);
+    color: var(--dark-button-text);
+}
+
+body.dark-mode button:hover,
+body.dark-mode .btn:hover {
+    background-color: var(--dark-button-hover);
+}
+
+body.dark-mode select,
+body.dark-mode input {
+    background-color: var(--dark-input-bg);
+    color: var(--dark-input-text);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode .comparison-table th {
+    background-color: var(--dark-table-header-bg);
+    border-color: var(--dark-table-border);
+}
+
+body.dark-mode .comparison-table td {
+    border-color: var(--dark-table-border);
+}
+
+body.dark-mode .comparison-table tr:nth-child(odd) {
+    background-color: var(--dark-table-row-bg);
+}
+
+body.dark-mode .comparison-table tr:nth-child(even) {
+    background-color: var(--dark-table-row-alt-bg);
+}
+
+body.dark-mode .remove-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+body.dark-mode .remove-btn:hover {
+    background-color: #d32f2f;
+}
